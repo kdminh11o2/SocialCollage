@@ -13,8 +13,7 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Env
 
 Không được thì đóng hẳn ứng dụng AI rồi mở lại.
 
-**`git clone` báo `Repository not found`.** Tài khoản GitHub trên máy chưa được mời vào repo, hoặc đang đăng nhập tài khoản khác.
-Người dùng tự kiểm tra email mời và tự đăng nhập.
+**`git clone` báo `Repository not found`.** Sai địa chỉ. Địa chỉ đúng: `https://github.com/kdminh11o2/SocialCollage.git`, không cần đăng nhập.
 
 **Máy không có `winget`.** Cập nhật **App Installer** trong Microsoft Store, hoặc tải bản cài: Git ở https://git-scm.com,
 uv ở https://docs.astral.sh/uv, FFmpeg ở https://www.gyan.dev/ffmpeg/builds (bản *full*, giải nén rồi thêm thư mục `bin` vào Path).

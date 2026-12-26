@@ -6,20 +6,16 @@ Tài liệu này viết cho cả hai: **người dùng** đọc phần A, **tr�
 
 ## A. Cho người dùng (không cần biết lập trình)
 
-1. **Được mời vào repo.** Nếu bạn mở https://github.com/kdminh11o2/SocialCollage mà thấy trang 404, repo đang để riêng tư.
-   Hãy đăng ký tài khoản miễn phí ở https://github.com, gửi tên tài khoản cho người chia sẻ, rồi bấm **Accept invitation**
-   trong email mời.
-2. **Có một trợ lý AI chạy được lệnh trên máy**, ví dụ Claude Code, Antigravity hoặc Cursor.
-3. **Tạo một thư mục trống**, ví dụ `D:\AI`, mở trợ lý AI trong thư mục đó và dán:
+1. **Có một trợ lý AI chạy được lệnh trên máy**, ví dụ Claude Code, Antigravity hoặc Cursor.
+2. **Tạo một thư mục trống**, ví dụ `D:\AI`, mở trợ lý AI trong thư mục đó và dán:
 
    > Cài giúp tôi tool SocialCollage từ https://github.com/kdminh11o2/SocialCollage. Tải repo về, đọc file
    > HUONG-DAN-CAI-DAT.md trong đó rồi làm đúng từng bước, kiểm tra kết quả sau mỗi bước. Giải thích ngắn gọn bằng tiếng
    > Việt việc bạn đang làm.
 
-4. AI sẽ xin phép trước khi cài phần mềm, bạn đọc rồi bấm đồng ý. Nếu hiện cửa sổ đăng nhập GitHub, chọn đăng nhập bằng
-   trình duyệt. **Tự bạn đăng nhập, không đưa mật khẩu cho AI.**
-5. Nếu AI bảo mở lại ứng dụng, hãy đóng hẳn rồi mở lại và nhắn "tiếp tục cài SocialCollage".
-6. Cài xong, mở **thư mục SocialCollage** trong trợ lý AI và nhắn: `Làm ảnh từ video "<đường dẫn video>"`.
+3. AI sẽ xin phép trước khi cài phần mềm, bạn đọc rồi bấm đồng ý. Không cần tài khoản GitHub hay mật khẩu nào.
+4. Nếu AI bảo mở lại ứng dụng, hãy đóng hẳn rồi mở lại và nhắn "tiếp tục cài SocialCollage".
+5. Cài xong, mở **thư mục SocialCollage** trong trợ lý AI và nhắn: `Làm ảnh từ video "<đường dẫn video>"`.
 
 **Máy không có card đồ họa thì sao?** Vẫn dùng được đầy đủ. Khác biệt là phiên âm chậm hơn và nghe kém hơn một chút, nên cần
 nghe lại kỹ hơn trước khi đăng. Khâu xuất ảnh không cần card.
@@ -62,7 +58,7 @@ git clone https://github.com/kdminh11o2/SocialCollage.git
 cd SocialCollage
 ```
 
-- Báo `Repository not found`: tài khoản GitHub chưa được mời hoặc chưa đăng nhập. Nhờ người dùng xem mục A1, không tìm cách khác.
+- Repo công khai, không cần đăng nhập GitHub. Báo `Repository not found` nghĩa là sai địa chỉ: chép lại đúng dòng trên.
 - Trên Windows nên để ở đường dẫn ngắn, không dấu, ví dụ `D:\SocialCollage`.
 
 **Kiểm tra:** trong thư mục có file `pyproject.toml`. Từ đây mọi lệnh đều chạy **bên trong thư mục SocialCollage**.

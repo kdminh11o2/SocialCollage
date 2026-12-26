@@ -1,6 +1,6 @@
 # Giấy phép
 
-Mã nguồn SocialCollage: chủ repo chưa công bố giấy phép. Cần dùng ngoài nhóm được chia sẻ thì hỏi chủ repo.
+Mã nguồn SocialCollage: chủ repo chưa công bố giấy phép. Muốn sửa rồi phát hành lại hoặc đưa vào sản phẩm khác thì hỏi chủ repo.
 
 ## Có sẵn trong repo
 
