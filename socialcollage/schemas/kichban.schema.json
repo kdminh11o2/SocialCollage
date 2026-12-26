@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kịch bản ảnh ghép SocialCollage",
+  "type": "object",
+  "required": [
+    "lines",
+    "sets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "note": {
+      "type": "string",
+      "description": "Ghi chú chung, không hiện trên ảnh"
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "enum": [
+            "upper",
+            "as_is"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 0.14,
+          "description": "Cỡ chữ lớn nhất, theo tỉ lệ bề ngang một khung (mặc định 0.086)"
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Đường kẻ giữa các khung, px (mặc định 4)"
+        },
+        "gap_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "logo": {
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false,
+          "description": "Logo PNG nền trong, đặt trong assets/brand/",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "corner": {
+              "enum": [
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.5,
+              "description": "Theo tỉ lệ bề ngang ảnh, mặc định 0.18"
+            },
+            "margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Cách mép, mặc định 0.03"
+            }
+          }
+        }
+      },
+      "description": "Tùy chọn thêm. Font Be Vietnam Pro ExtraBold, không viền, bóng đen nhẹ là cố định, không chỉnh ở đây"
+    },
+    "lines": {
+      "type": "object",
+      "description": "Lời đã nói thật trong video, đã nghe kiểm tra. Chữ trên ảnh chỉ được trích từ đây.",
+      "patternProperties": {
+        "^L[0-9]{2}$": {
+          "type": "object",
+          "required": [
+            "start_s",
+            "end_s",
+            "text",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^V[0-9]+$"
+            },
+            "start_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "end_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "text": {
+              "type": "string",
+              "minLength": 2
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^S[0-9]{3}$"
+              },
+              "description": "Mã câu trong loi-thoai.txt. Để [] nếu máy không phiên âm ra, khi đó bắt buộc có check"
+            },
+            "check": {
+              "type": "string",
+              "description": "Chỗ nghe chưa chắc, người dùng phải nghe lại trước khi đăng"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "panels"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "title": {
+            "type": "string",
+            "description": "Tên ý tưởng, dùng đặt tên file"
+          },
+          "note": {
+            "type": "string"
+          },
+          "panels": {
+            "type": "array",
+            "description": "4 khung (2x2) hoặc 6 khung (2 cột x 3 hàng), đọc trái sang phải, trên xuống dưới",
+            "oneOf": [
+              {
+                "minItems": 4,
+                "maxItems": 4
+              },
+              {
+                "minItems": 6,
+                "maxItems": 6
+              }
+            ],
+            "items": {
+              "type": "object",
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": [
+                    "line",
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "moment"
+                  ]
+                }
+              ],
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^V[0-9]+$"
+                },
+                "t": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Giây của khung hình trong video"
+                },
+                "line": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Mã câu L## (hoặc danh sách mã) mà chữ trích từ đó"
+                },
+                "speaker": {
+                  "type": "string",
+                  "description": "Tên người nói đặt trước câu trích, ví dụ Mẹ"
+                },
+                "text": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "description": "Từng dòng chữ, nên <= 19 ký tự mỗi dòng"
+                },
+                "moment": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "description": "Khoảnh khắc không lời: tả điều nhìn thấy, tự đặt trong (ngoặc đơn) để không ai tưởng là lời trích"
+                },
+                "crop": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "Vùng cắt: tâm x, y và bề ngang w theo tỉ lệ khung hình; bỏ trống = lấy cả bề ngang, bám theo khuôn mặt",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "w": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "at": {
+                  "enum": [
+                    "bottom",
+                    "top"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "size_6": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 400
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Chỉ cho ảnh 6 khung, px, mặc định [1080, 1350]. Ảnh 4 khung luôn là 1080x1350 (tỉ lệ 4:5)"
+    }
+  }
+}

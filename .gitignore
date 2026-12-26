@@ -1,0 +1,14 @@
+# môi trường
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# dữ liệu riêng của từng máy, không đưa lên GitHub
+projects/*
+!projects/.gitkeep
+assets/brand/*
+!assets/brand/README.md
+models/
+.collage/

@@ -1,0 +1,44 @@
+[project]
+name = "socialcollage"
+version = "1.0.0"
+description = "Bóc video thành ảnh ghép 4/6 khung có lời thoại cho mạng xã hội (chạy trên máy, dùng cùng trợ lý AI)."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=11",
+    "opencv-python-headless>=4.11,<5",  # bản 5 đòi macOS 15
+    "jsonschema>=4.21",
+    "faster-whisper>=1.1.1",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+# Chỉ cho máy có card NVIDIA (Windows/Linux): thư viện CUDA cho Whisper.
+gpu = [
+    "nvidia-cublas-cu12>=12.8,<12.9.3; sys_platform == 'win32' or sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9.6,<10; sys_platform == 'win32' or sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+collage = "socialcollage.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+# onnxruntime bản mới không còn gói cho Mac chip Intel
+constraint-dependencies = ["onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'"]
+
+[tool.setuptools.packages.find]
+include = ["socialcollage*"]
+
+[tool.setuptools.package-data]
+socialcollage = ["schemas/*.json", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
